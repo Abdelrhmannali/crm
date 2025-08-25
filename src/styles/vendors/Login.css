@@ -1,0 +1,339 @@
+
+
+
+.awaly-container {
+  height: 100%;
+  max-width: 100% !important;
+  padding: 0 ;
+}
+
+
+
+.awaly-left-section {
+  background: linear-gradient(180deg, #0f2d6b 0%, #0f2d6b 60%, #132b61 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.awaly-left-section::before {
+  content: '';
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: awaly-float 6s ease-in-out infinite;
+}
+
+.awaly-left-section::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 100px;
+  height: 100px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: awaly-float 4s ease-in-out infinite reverse;
+}
+
+@keyframes awaly-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.awaly-logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  z-index: 2;
+}
+
+.awaly-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.awaly-logo-img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+
+.awaly-logo-ar {
+  font-size: 34px;
+padding-right: 10px;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.awaly-logo-en {
+  font-size: 18px;
+  opacity: 0.9;
+  letter-spacing: 6px;
+  margin-top: 6px;
+  margin-bottom: 22px;
+  color: #ffffff;
+}
+
+.awaly-logo-mark {
+  width: 54px;
+  height: 54px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awaly-logo-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.18));
+}
+
+.awaly-description {
+  font-size: 18px;
+  line-height: 1.6;
+  opacity: 0.9;
+  max-width: 400px;
+  text-align: center;
+}
+
+.awaly-arcs {
+  position: absolute;
+  left: -20%;
+  bottom: -10%;
+  width: 80%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.awaly-arcs .arc {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.awaly-arcs .arc-lg {
+  width: 120%;
+  height: 120%;
+  left: -10%;
+  bottom: -10%;
+}
+
+.awaly-arcs .arc-md {
+  width: 90%;
+  height: 90%;
+  left: 5%;
+  bottom: 0;
+}
+
+.awaly-right-section {
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  height: 100%;
+}
+
+/* subtle vertical divider between the panels */
+.awaly-right-section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.awaly-language-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[dir='rtl'] .awaly-language-toggle {
+  right: auto;
+  left: 20px;
+}
+
+.awaly-login-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.awaly-form-header {
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+[dir='rtl'] .awaly-form-header {
+  text-align: right;
+}
+
+.awaly-form-title {
+  font-size: 28px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.awaly-form-subtitle {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.awaly-form-helper {
+  margin-top: 6px;
+  color: #9aa1a9;
+  font-size: 12.5px;
+}
+
+.awaly-input-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.awaly-input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.awaly-form-input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: white;
+  color: #333;
+}
+
+.awaly-form-input:focus {
+  outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.awaly-password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 70%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 18px;
+}
+
+[dir='rtl'] .awaly-password-toggle {
+  right: auto;
+  left: 15px;
+}
+
+.awaly-checkbox-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.awaly-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.awaly-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.awaly-checkbox-label {
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.awaly-forgot-password {
+  color: #6c63ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.awaly-forgot-password:hover {
+  color: #5a52d5;
+  text-decoration: underline;
+}
+
+.awaly-login-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #6c63ff, #5a52d5);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.awaly-login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(108, 99, 255, 0.3);
+}
+
+.awaly-signup-link {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.awaly-signup-link a {
+  color: #6c63ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.awaly-signup-link a:hover {
+  text-decoration: underline;
+}
+

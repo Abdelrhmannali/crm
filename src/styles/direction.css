@@ -1,0 +1,199 @@
+/* Direction Management CSS */
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .text-start {
+  text-align: right !important;
+}
+
+[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+
+[dir="rtl"] .ms-auto {
+  margin-left: unset !important;
+  margin-right: auto !important;
+}
+
+[dir="rtl"] .me-auto {
+  margin-right: unset !important;
+  margin-left: auto !important;
+}
+
+[dir="rtl"] .ms-1 { margin-left: unset !important; margin-right: 0.25rem !important; }
+[dir="rtl"] .ms-2 { margin-left: unset !important; margin-right: 0.5rem !important; }
+[dir="rtl"] .ms-3 { margin-left: unset !important; margin-right: 1rem !important; }
+[dir="rtl"] .ms-4 { margin-left: unset !important; margin-right: 1.5rem !important; }
+[dir="rtl"] .ms-5 { margin-left: unset !important; margin-right: 3rem !important; }
+
+[dir="rtl"] .me-1 { margin-right: unset !important; margin-left: 0.25rem !important; }
+[dir="rtl"] .me-2 { margin-right: unset !important; margin-left: 0.5rem !important; }
+[dir="rtl"] .me-3 { margin-right: unset !important; margin-left: 1rem !important; }
+[dir="rtl"] .me-4 { margin-right: unset !important; margin-left: 1.5rem !important; }
+[dir="rtl"] .me-5 { margin-right: unset !important; margin-left: 3rem !important; }
+
+[dir="rtl"] .ps-1 { padding-left: unset !important; padding-right: 0.25rem !important; }
+[dir="rtl"] .ps-2 { padding-left: unset !important; padding-right: 0.5rem !important; }
+[dir="rtl"] .ps-3 { padding-left: unset !important; padding-right: 1rem !important; }
+[dir="rtl"] .ps-4 { padding-left: unset !important; padding-right: 1.5rem !important; }
+[dir="rtl"] .ps-5 { padding-left: unset !important; padding-right: 3rem !important; }
+
+[dir="rtl"] .pe-1 { padding-right: unset !important; padding-left: 0.25rem !important; }
+[dir="rtl"] .pe-2 { padding-right: unset !important; padding-left: 0.5rem !important; }
+[dir="rtl"] .pe-3 { padding-right: unset !important; padding-left: 1rem !important; }
+[dir="rtl"] .pe-4 { padding-right: unset !important; padding-left: 1.5rem !important; }
+[dir="rtl"] .pe-5 { padding-right: unset !important; padding-left: 3rem !important; }
+
+/* LTR Support */
+[dir="ltr"] {
+  text-align: left;
+}
+
+[dir="ltr"] .text-start {
+  text-align: left !important;
+}
+
+[dir="ltr"] .text-end {
+  text-align: right !important;
+}
+
+/* Float adjustments for RTL */
+[dir="rtl"] .float-start {
+  float: right !important;
+}
+
+[dir="rtl"] .float-end {
+  float: left !important;
+}
+
+/* Border adjustments for RTL */
+[dir="rtl"] .border-start {
+  border-left: unset !important;
+  border-right: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+}
+
+[dir="rtl"] .border-end {
+  border-right: unset !important;
+  border-left: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+}
+
+/* Input group adjustments */
+[dir="rtl"] .input-group > .form-control:not(:last-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--bs-border-radius);
+  border-bottom-right-radius: var(--bs-border-radius);
+}
+
+[dir="rtl"] .input-group > .form-control:not(:first-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: var(--bs-border-radius);
+  border-bottom-left-radius: var(--bs-border-radius);
+}
+
+/* Button group adjustments */
+[dir="rtl"] .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--bs-border-radius);
+  border-bottom-right-radius: var(--bs-border-radius);
+}
+
+[dir="rtl"] .btn-group > .btn:not(:first-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: var(--bs-border-radius);
+  border-bottom-left-radius: var(--bs-border-radius);
+}
+
+/* Dropdown adjustments */
+[dir="rtl"] .dropdown-menu-end {
+  right: auto !important;
+  left: 0 !important;
+}
+
+[dir="rtl"] .dropdown-menu-start {
+  left: auto !important;
+  right: 0 !important;
+}
+
+/* Modal adjustments */
+[dir="rtl"] .modal-header .btn-close {
+  margin: calc(-0.5 * var(--bs-modal-header-padding-y)) auto calc(-0.5 * var(--bs-modal-header-padding-y)) calc(-0.5 * var(--bs-modal-header-padding-x));
+}
+
+/* Table adjustments */
+[dir="rtl"] .table th,
+[dir="rtl"] .table td {
+  text-align: right;
+}
+
+/* Form adjustments */
+[dir="rtl"] .form-check {
+  padding-left: unset;
+  padding-right: 1.5em;
+}
+
+[dir="rtl"] .form-check .form-check-input {
+  margin-left: unset;
+  margin-right: -1.5em;
+}
+
+/* Alert adjustments */
+[dir="rtl"] .alert-dismissible .btn-close {
+  right: auto;
+  left: 0;
+}
+
+/* Badge adjustments */
+[dir="rtl"] .badge {
+  text-align: center;
+}
+
+/* Pagination adjustments */
+[dir="rtl"] .pagination .page-link {
+  margin-left: unset;
+  margin-right: -1px;
+}
+
+/* Nav adjustments */
+[dir="rtl"] .nav-tabs .nav-link {
+  border-top-left-radius: unset;
+  border-top-right-radius: var(--bs-border-radius);
+}
+
+[dir="rtl"] .nav-tabs .nav-link.active {
+  border-top-left-radius: unset;
+  border-top-right-radius: var(--bs-border-radius);
+}
+
+/* Utility classes for RTL */
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .rtl-mirror {
+  transform: scaleX(-1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  [dir="rtl"] .d-md-flex {
+    flex-direction: row-reverse;
+  }
+}
+
+/* Print styles */
+@media print {
+  [dir="rtl"] {
+    direction: rtl;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+  }
+}

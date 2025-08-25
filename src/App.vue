@@ -1,13 +1,27 @@
 <script setup>
-import { onBeforeMount } from 'vue'
+import { onBeforeMount, onMounted } from 'vue'
 import { useColorModes } from '@coreui/vue'
-
 import { useThemeStore } from '@/stores/theme.js'
 
 const { isColorModeSet, setColorMode } = useColorModes(
   'coreui-free-vue-admin-template-theme',
 )
 const currentTheme = useThemeStore()
+
+// Function to apply language and direction
+function applyLanguageAndDirection() {
+  const savedLang = localStorage.getItem('lang') || 'ar'
+  const savedDir = localStorage.getItem('dir') || 'rtl'
+
+  // Apply to document
+  document.documentElement.lang = savedLang
+  document.documentElement.dir = savedDir
+
+  // Update localStorage if needed
+  if (!localStorage.getItem('dir')) {
+    localStorage.setItem('dir', savedLang === 'ar' ? 'rtl' : 'ltr')
+  }
+}
 
 onBeforeMount(() => {
   const urlParams = new URLSearchParams(window.location.href.split('?')[1])
@@ -27,6 +41,10 @@ onBeforeMount(() => {
   }
 
   setColorMode(currentTheme.theme)
+})
+
+onMounted(() => {
+  applyLanguageAndDirection()
 })
 </script>
 

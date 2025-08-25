@@ -1,21 +1,38 @@
+
 import { h, resolveComponent } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
-
 import DefaultLayout from '@/layouts/DefaultLayout'
 
 const routes = [
+  // إعادة التوجيه من الصفحة الرئيسية إلى صفحة تسجيل الدخول
+  {
+    path: '/',
+    redirect: '/login',
+  },
+  // مسار تسجيل الدخول المباشر
+  {
+    path: '/login',
+    name: 'Login',
+    component: () => import('@/views/pages/Login.vue'),
+  },
+  {
+    path: '/forget-password',
+    name: 'ForgetPassword',
+    component: () => import('@/views/pages/ForgetPassword.vue'),
+  },
+  {
+    path: '/reset-password',
+    name: 'ResetPassword',
+    component: () => import('@/views/pages/ResetPassword.vue'),
+  },
   {
     path: '/',
     name: 'Home',
     component: DefaultLayout,
-    redirect: '/dashboard',
     children: [
       {
         path: '/dashboard',
         name: 'Dashboard',
-        // route level code-splitting
-        // this generates a separate chunk (about.[hash].js) for this route
-        // which is lazy-loaded when the route is visited.
         component: () =>
           import(
             /* webpackChunkName: "dashboard" */ '@/views/dashboard/Dashboard.vue'
@@ -37,90 +54,51 @@ const routes = [
         component: () => import('@/views/theme/Typography.vue'),
       },
       {
-        path: '/base',
-        name: 'Base',
+        path: '/settings',
+        name: 'Settings',
         component: {
           render() {
             return h(resolveComponent('router-view'))
           },
         },
-        redirect: '/base/breadcrumbs',
+        redirect: '/settings/list/countries', // إعادة توجيه افتراضية إلى قائمة الدول
         children: [
+          // المسار الديناميكي للقوائم (List.vue)
           {
-            path: '/base/accordion',
-            name: 'Accordion',
-            component: () => import('@/views/base/Accordion.vue'),
+            path: '/settings/list/:entity',
+            name: 'List',
+            component: () => import('@/views/settings/List.vue'),
+            props: true,
+          },
+          // صفحة الإضافة والتعديل لجميع الكائنات
+          {
+            path: '/settings/CountryForm',
+            name: 'CountryForm',
+            component: () => import('@/views/settings/CountryForm.vue'),
+            props: true,
           },
           {
-            path: '/base/breadcrumbs',
-            name: 'Breadcrumbs',
-            component: () => import('@/views/base/Breadcrumbs.vue'),
+            path: '/settings/:entity/add',
+            name: 'EntityFormAdd',
+            component: () => import('@/views/settings/CountryForm.vue'),
+            props: true,
           },
           {
-            path: '/base/cards',
-            name: 'Cards',
-            component: () => import('@/views/base/Cards.vue'),
+            path: '/settings/:entity/:id',
+            name: 'EntityFormEdit',
+            component: () => import('@/views/settings/CountryForm.vue'),
+            props: true,
+          },
+          // إعادة توجيه المسارات القديمة
+          {
+            path: '/settings/cities',
+            redirect: '/settings/list/cities',
           },
           {
-            path: '/base/carousels',
-            name: 'Carousels',
-            component: () => import('@/views/base/Carousels.vue'),
+            path: '/settings/countries',
+            redirect: '/settings/list/countries',
           },
-          {
-            path: '/base/collapses',
-            name: 'Collapses',
-            component: () => import('@/views/base/Collapses.vue'),
-          },
-          {
-            path: '/base/list-groups',
-            name: 'List Groups',
-            component: () => import('@/views/base/ListGroups.vue'),
-          },
-          {
-            path: '/base/navs',
-            name: 'Navs',
-            component: () => import('@/views/base/Navs.vue'),
-          },
-          {
-            path: '/base/paginations',
-            name: 'Paginations',
-            component: () => import('@/views/base/Paginations.vue'),
-          },
-          {
-            path: '/base/placeholders',
-            name: 'Placeholders',
-            component: () => import('@/views/base/Placeholders.vue'),
-          },
-          {
-            path: '/base/popovers',
-            name: 'Popovers',
-            component: () => import('@/views/base/Popovers.vue'),
-          },
-          {
-            path: '/base/progress',
-            name: 'Progress',
-            component: () => import('@/views/base/Progress.vue'),
-          },
-          {
-            path: '/base/spinners',
-            name: 'Spinners',
-            component: () => import('@/views/base/Spinners.vue'),
-          },
-          {
-            path: '/base/tables',
-            name: 'Tables',
-            component: () => import('@/views/base/Tables.vue'),
-          },
-          {
-            path: '/base/tabs',
-            name: 'Tabs',
-            component: () => import('@/views/base/Tabs.vue'),
-          },
-          {
-            path: '/base/tooltips',
-            name: 'Tooltips',
-            component: () => import('@/views/base/Tooltips.vue'),
-          },
+          // تم حذف التوجيهات التي تسبب حلقة لا نهائية
         ],
       },
       {
@@ -295,13 +273,13 @@ const routes = [
       },
       {
         path: 'login',
-        name: 'Login',
-        component: () => import('@/views/pages/Login'),
+        name: 'PagesLogin',
+        component: () => import('@/views/pages/Login.vue'),
       },
       {
         path: 'register',
         name: 'Register',
-        component: () => import('@/views/pages/Register'),
+        component: () => import('@/views/pages/Register.vue'),
       },
     ],
   },
@@ -311,9 +289,9 @@ const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior() {
-    // always scroll to top
     return { top: 0 }
   },
 })
 
 export default router
+

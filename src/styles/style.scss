@@ -3,10 +3,16 @@
 );
 @use "@coreui/chartjs/scss/coreui-chartjs";
 @use "vendors/simplebar";
+@use "direction";
 
 body {
-  background-color: var(--cui-tertiary-bg);
+  background-color: #FFFFFF;
 }
+html[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
 
 .wrapper {
   width: 100%;

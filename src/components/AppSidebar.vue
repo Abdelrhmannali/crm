@@ -12,7 +12,7 @@ const sidebar = useSidebarStore()
 <template>
   <CSidebar
     class="border-end"
-    colorScheme="dark"
+    colorScheme="light"
     position="fixed"
     :unfoldable="sidebar.unfoldable"
     :visible="sidebar.visible"
@@ -33,3 +33,4 @@ const sidebar = useSidebarStore()
     </CSidebarFooter>
   </CSidebar>
 </template>
+

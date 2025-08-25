@@ -11,6 +11,24 @@ import DocsComponents from '@/components/DocsComponents'
 import DocsExample from '@/components/DocsExample'
 import DocsIcons from '@/components/DocsIcons'
 
+// Apply language and direction before mounting app
+function applyLanguageAndDirection() {
+  const savedLang = localStorage.getItem('lang') || 'ar'
+  const savedDir = localStorage.getItem('dir') || 'rtl'
+
+  // Apply to document
+  document.documentElement.lang = savedLang
+  document.documentElement.dir = savedDir
+
+  // Update localStorage if needed
+  if (!localStorage.getItem('dir')) {
+    localStorage.setItem('dir', savedLang === 'ar' ? 'rtl' : 'ltr')
+  }
+}
+
+// Apply immediately
+applyLanguageAndDirection()
+
 const app = createApp(App)
 app.use(createPinia())
 app.use(router)
